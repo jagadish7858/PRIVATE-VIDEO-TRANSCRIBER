@@ -1,0 +1,393 @@
+/* Private Video Transcriber — popup styles (dark theme, no external assets). */
+
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --border: #263244;
+  --text: #e5e7eb;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-ink: #042f2e;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.logo {
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.1px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.badge-local {
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Cards and rows ------------------------------------------------------------- */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+dd {
+  margin: 0;
+  text-align: right;
+  min-width: 0;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 230px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Pills ---------------------------------------------------------------------- */
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.pill-muted {
+  color: var(--text-muted);
+}
+
+.pill[data-state="READY"] {
+  color: var(--accent);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+.pill[data-state="STARTING"],
+.pill[data-state="STOPPING"],
+.pill[data-state="PAUSED"] {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.pill[data-state="RECORDING"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.pill[data-state="COMPLETED"] {
+  color: #a5b4fc;
+  border-color: rgba(165, 180, 252, 0.4);
+}
+
+.pill[data-state="ERROR"] {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+/* Buttons -------------------------------------------------------------------- */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 6px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px;
+  font-size: 13px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.btn-danger:not(:disabled) {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+/* Message -------------------------------------------------------------------- */
+
+.message {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.message[data-kind="error"] {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.message[data-kind="info"] {
+  color: var(--text);
+}
+
+/* Progress ------------------------------------------------------------------- */
+
+.progress {
+  margin-top: 10px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  height: 5px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Footer --------------------------------------------------------------------- */
+
+.footer {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Phase 2 additions ---------------------------------------------------------- */
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.btn-small {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.btn-danger-text {
+  color: var(--danger);
+}
+
+.config summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  cursor: pointer;
+  list-style: none;
+}
+
+.config summary::-webkit-details-marker {
+  display: none;
+}
+
+.config summary h2 {
+  margin: 0;
+}
+
+.config[open] summary {
+  margin-bottom: 8px;
+}
+
+/* Compact layout so the popup fits Chrome's 600 px popup height */
+body { padding: 10px; }
+main { gap: 6px; }
+.card { padding: 8px 11px; }
+h2 { margin-bottom: 6px; }
+.rows { gap: 3px; }
+.header { margin-bottom: 8px; }
+.header-action { margin-left: auto; align-self: flex-start; }
+.controls { gap: 6px; }
+.btn { padding: 7px 10px; }
+.btn-primary { padding: 9px; }
+.btn-row { display: flex; gap: 6px; }
+.btn-row .btn { flex: 1; }
+.btn-row:not(:has(.btn:not([hidden]))) { display: none; }
+.progress { margin-top: 8px; }
+.footer { margin-top: 6px; }
+.message { padding: 6px 9px; }
+.header { margin-bottom: 6px; }
+.card .rows .row { min-height: 18px; }
+body { padding: 8px 10px; }
+.card { padding: 7px 11px; }
+.config summary { gap: 10px; }
+
+/* Phase 3 additions ---------------------------------------------------------- */
+
+.pill-ok { color: var(--accent); border-color: var(--accent-strong); }
+.pill-warn { color: var(--warning); border-color: var(--warning); }
+.pill-bad { color: var(--danger); border-color: var(--danger); }
+#transcript-status { max-width: 210px; text-align: right; }
+.progress[hidden] { display: none; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.card-head h2 { margin: 0; }
+.token-form { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted); }
+.token-row { display: flex; gap: 6px; }
+.token-row input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.token-row input:focus { outline: 1px solid var(--accent); }

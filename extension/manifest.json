@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Private Video Transcriber",
+  "short_name": "PVT",
+  "version": "0.3.0",
+  "description": "Privacy-focused, local-first transcription of video audio playing in the current tab. Audio is transcribed by a Whisper backend on this computer (127.0.0.1) and saved as a Markdown transcript; temporary audio is deleted.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Private Video Transcriber",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://127.0.0.1:8765"
+  }
+}

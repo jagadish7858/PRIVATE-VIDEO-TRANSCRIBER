@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PVT capture context</title>
+  </head>
+  <body>
+    <!--
+      Offscreen document: never visible to the user. It exists because MV3
+      service workers cannot hold a MediaStream or an AudioContext.
+      Phase 2: hosts the tab audio capture engine (see offscreen.js).
+    -->
+    <script src="audio-store.js"></script>
+    <script src="chunk-manager.js"></script>
+    <script src="backend-client.js"></script>
+    <script src="uploader.js"></script>
+    <script src="offscreen.js"></script>
+  </body>
+</html>

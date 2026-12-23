@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private Video Transcriber</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img class="logo" src="icons/icon-48.png" alt="" width="32" height="32" />
+      <div class="header-text">
+        <h1>Private Video Transcriber</h1>
+        <span class="badge badge-local" title="Audio never leaves this computer">
+          <span class="dot"></span>Local Processing
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="video-heading">
+        <h2 id="video-heading">Current tab</h2>
+        <dl class="rows">
+          <div class="row">
+            <dt>Title</dt>
+            <dd id="tab-title" class="truncate">—</dd>
+          </div>
+          <div class="row">
+            <dt>Website</dt>
+            <dd id="tab-domain">—</dd>
+          </div>
+          <div class="row">
+            <dt>Video status</dt>
+            <dd id="video-status">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card controls" aria-label="Session controls">
+        <button id="btn-start" class="btn btn-primary" type="button" disabled>Start Transcription</button>
+        <div class="btn-group">
+          <button id="btn-pause" class="btn" type="button" disabled>Pause</button>
+          <button id="btn-resume" class="btn" type="button" disabled>Resume</button>
+          <button id="btn-stop" class="btn btn-danger" type="button" disabled>Stop &amp; Save</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-reset" class="btn btn-ghost" type="button" hidden>New session</button>
+          <button id="btn-retry" class="btn btn-ghost" type="button" hidden>Retry upload</button>
+          <button id="btn-copy-path" class="btn btn-ghost" type="button" hidden>Copy file path</button>
+          <button id="btn-discard" class="btn btn-ghost btn-danger-text" type="button" hidden>Discard</button>
+        </div>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+      <section class="card" aria-labelledby="status-heading">
+        <div class="card-head">
+          <h2 id="status-heading">Status</h2>
+          <span id="session-status" class="pill" title="Session state">IDLE</span>
+        </div>
+        <dl class="rows">
+          <div class="row">
+            <dt>Capture</dt>
+            <dd id="capture-status" class="muted">Not started</dd>
+          </div>
+          <div class="row">
+            <dt>Captured duration</dt>
+            <dd id="captured-duration" class="mono">00:00:00</dd>
+          </div>
+          <div class="row">
+            <dt>Segments</dt>
+            <dd id="segment-count" class="mono">0</dd>
+          </div>
+          <div class="row">
+            <dt>Temporary audio</dt>
+            <dd id="storage-status" class="muted">None</dd>
+          </div>
+          <div class="row">
+            <dt>Backend</dt>
+            <dd><span id="backend-status" class="pill pill-muted">Checking…</span></dd>
+          </div>
+          <div class="row">
+            <dt>Transcript</dt>
+            <dd id="transcript-status" class="truncate">—</dd>
+          </div>
+        </dl>
+        <div id="segment-progress" class="progress" aria-label="Current segment">
+          <div class="progress-label">
+            <span>Current segment</span><span id="segment-progress-text" class="mono">00:00 / 01:00</span>
+          </div>
+          <div class="progress-track"><div id="segment-progress-bar" class="progress-bar" style="width: 0%"></div></div>
+        </div>
+      </section>
+
+      <details class="card config">
+        <summary><h2 id="config-heading">Configuration</h2><span class="muted">Markdown · 1 min · Auto</span></summary>
+        <dl class="rows">
+          <div class="row"><dt>Output format</dt><dd>Markdown</dd></div>
+          <div class="row"><dt>Timestamp interval</dt><dd>1 minute</dd></div>
+          <div class="row"><dt>Transcription mode</dt><dd>Local Whisper</dd></div>
+          <div class="row"><dt>Language</dt><dd>Auto Detect</dd></div>
+          <div class="row"><dt>Temporary audio</dt><dd>Deleted after transcription</dd></div>
+          <div class="row"><dt>Backend</dt><dd class="mono">127.0.0.1:8765</dd></div>
+        </dl>
+        <form id="token-form" class="token-form" autocomplete="off">
+          <label for="token-input">Backend token</label>
+          <div class="token-row">
+            <input id="token-input" type="password" spellcheck="false" placeholder="Paste from the backend window" maxlength="128" />
+            <button id="btn-save-token" class="btn btn-small" type="submit">Save</button>
+          </div>
+        </form>
+      </details>
+    </main>
+
+    <footer class="footer">Whisper runs on this computer · audio deleted after transcription</footer>
+
+    <script src="backend-client.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
