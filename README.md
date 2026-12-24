@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Private Video Transcriber (PVT)
 
 A personal study tool. It listens to the audio of a video playing in a Chrome tab,
@@ -260,3 +261,6 @@ PRIVATE-VIDEO-TRANSCRIBER/
 5. Check that `data/temporary_audio/` is empty.
 6. Outage check: stop the backend window during a capture → Stop → popup says the audio is
    kept here → start the backend → the transcript appears (or press **Retry upload**).
+=======
+# PRIVATE-VIDEO-TRANSCRIBER
+>>>>>>> 787d5a2667d470837e02bbbc95c7c97dc17f089f
